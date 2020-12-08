@@ -1,7 +1,7 @@
 ***
 
 ## Tecnológico de Costa Rica
-### Monster TECG
+### Build A Tree
 ### Profesor
 ### Isaac Ramírez Herrera
 ### Estudiantes
