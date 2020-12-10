@@ -34,5 +34,6 @@ El método que será mostrado a continuación es el encargado de la inserción d
         }
     }`  
 ### B Tree
+La idea tras los árboles-B es que los nodos internos deben tener un número variable de nodos hijo dentro de un rango predefinido. Cuando se inserta o se elimina un dato de la estructura, la cantidad de nodos hijo varía dentro de un nodo. Para que siga manteniéndose el número de nodos dentro del rango predefinido, los nodos internos se juntan o se parten.
 ### AVL Tree
 ### Splay Tree
