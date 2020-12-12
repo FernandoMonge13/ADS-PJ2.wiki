@@ -70,3 +70,6 @@ public static boolean Init () throws IOException {
 
         socket.close();
         serverSocket.close();`
+
+
+De forma concreta, el protocolo de comunicación implementado consiste en que java se encuentra siempre esperando recibir un mensaje, y al recibir el mismo desde C#, actualiza datos del juego que maneja Java con los datos recibidos sobre las acciones del jugador y Java envía un mensaje de respuesta con los datos más actualizados de diferentes aspectos del juego, como por ejemplo la representación visual de los árboles del jugador. 
