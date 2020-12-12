@@ -54,11 +54,8 @@ Envío del mensaje en Java:
 `
 public static boolean Init () throws IOException {
 
-//Object to String
-        //message.setTree_print("tree");//tree var
+        //Object to String
         String object_in_string = Jason.objectToString(message);
-
-
         // Sending
         String toSend = object_in_string;
         byte[] toSendBytes = toSend.getBytes();
