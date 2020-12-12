@@ -18,7 +18,8 @@ public class Message {
 
 Una vez se crea una instancia de esta clase y se le asignan los elementos que se desean enviar, se transforma a un string en formato json mediante la biblioteca Jackson en Java y en C# se utiliza una biblioteca propia de Unity. Una vez se tiene la clase en un string con formato json, se convierte este string en un arreglo de bytes, el cual finalmente es enviado a través de los sockets. Al recibir este mensaje con un arreglo de bytes, ya sea en C# o en Java se realiza el mismo proceso de transformar los mismo de nuevo a un String, que debido a su formato json se convierte en objeto gracias a la blibioteca respectiva de cada lenguaje. Al tener el mensaje recibido ya transformado en una instancia de Message, se extraen los datos recibidos mediante los atributos del objeto. A continuación se muestra el fragmento de código en Java donde se recibe y se envía un mensaje.
 Recepción del mensaje en Java:
-`public static boolean Init () throws IOException {
+`
+public static boolean Init () throws IOException {
 
         ServerSocket serverSocket = new ServerSocket(3925);
         System.out.println("receiving");
@@ -42,7 +43,7 @@ Recepción del mensaje en Java:
         System.out.println("Tree: ");
         System.out.println(message.getTree_print());
 
-        //Testing...
         if (!message.checkeo) {
-            message.tree_print = Tracker.obtenerInstancia().addNode(message.player, message.new_node, message.id);
-            message.win = Tracker.obtenerInstancia().checkWin(message.player, message.id);`
+            message.tree_print = Tracker.obtenerInstancia().addNode(message.player, message.new_node, message.id); //Se actualiza el arbol del jugador
+            message.win = Tracker.obtenerInstancia().checkWin(message.player, message.id); // Verifica si se ha ganado un challenge
+`
