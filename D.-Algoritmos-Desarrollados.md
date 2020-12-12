@@ -14,4 +14,4 @@ public class Message {
     public boolean win; // si alguien gana
     public boolean checkeo;
     public boolean exit;
-    public int winner; // quien gana`
+    public int winner; // quien gana}`
