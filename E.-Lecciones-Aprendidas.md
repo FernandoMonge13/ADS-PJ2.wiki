@@ -8,3 +8,11 @@ Mientras que la implementación de los arboles Splay, AVL y BST se realizo de un
 
 ***
 ### C#
+
+En este apartado indudablemente es importante mencionar los conocimientos adquiridos con este nuevo leguaje de programación, donde se logro concretar la comunicación entre este lenguaje y el lenguaje meta del curso, lo anterior mencionado se ejecuto mediante la implementación de sockets, los cuales son contenido vital y fundamental del curso. Por otro lado, en el apartado de la interfaz grafica y el motor de video juegos, el lenguaje en cuestión se vuelve fundamental, ya que dicho motor grafico se encuentra basado en C#, por consiguiente, toda la codificación se encuentra estrictamente relacionada a este lenguaje de programación.      
+
+
+
+
+
+
