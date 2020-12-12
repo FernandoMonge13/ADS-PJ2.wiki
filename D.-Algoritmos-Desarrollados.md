@@ -14,3 +14,5 @@ Para llegar a cabo la comunicación entre sockets de C# y Java se utilizó una c
     public boolean checkeo;
     public boolean exit;
     public int winner; // quien gana`
+
+Una vez se crea una instancia de esta clase y se le asignan los elementos que se desean enviar, se transforma a un string en formato json mediante la biblioteca Jackson en Java y en C# se utiliza una biblioteca propia de Unity. Una vez se tiene la clase en un string con formato json, se convierte este string en un arreglo de bytes, el cual finalmente es enviado a través de los sockets. Al recibir este 
