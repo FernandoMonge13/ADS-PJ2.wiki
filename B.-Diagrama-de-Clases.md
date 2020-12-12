@@ -1,1 +1,1 @@
-![](https://github.com/FernandoMonge13/ADS-PJ2/blob/Fernando/src/main/java/Diagramas%20de%20clase%20Proyecto%202.svg)
+![](https://github.com/FernandoMonge13/ADS-PJ2/blob/Fernando/src/main/java/Diagramas_de_clase_Proyecto_2.svg)
