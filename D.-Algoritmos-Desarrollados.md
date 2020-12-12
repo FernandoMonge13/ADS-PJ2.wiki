@@ -28,7 +28,7 @@ public static boolean Init () throws IOException {
         InputStream inputStream = socket.getInputStream();
         OutputStream outputStream = socket.getOutputStream();
 
-        // Receiving
+        // Receiving (received bytes array to string)
         byte[] lenBytes = new byte[4];
         inputStream.read(lenBytes, 0, 4);
         int len = (((lenBytes[3] & 0xff) << 24) | ((lenBytes[2] & 0xff) << 16) |
