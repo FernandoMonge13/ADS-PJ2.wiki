@@ -87,6 +87,114 @@ El método que será mostrado a continuación es el encargado de la inserción d
     }`
 
 ### AVL Tree
+Un árbol AVL es un árbol binario de búsqueda al cual se le añade la condición de equilibrio. Esta condición se refiere a cada nodo, donde la altura de los subárboles, tanto izquierdo como derecho pueden diferir a lo sumo en una unidad en relación con su altura.
+El método que será mostrado a continuación es el encargado de la inserción de un nuevo nodo a árbol en cuestión:
+
+`public void insert(int data){
+
+        NodeAVL newNode = new NodeAVL(data);
+        if (root == null){
+            root = newNode;
+        }
+        else{
+            root = insertAVl(newNode, root);
+        }
+    }
+public NodeAVL insertAVl(NodeAVL newNode, NodeAVL subtree){
+
+        NodeAVL newDad = subtree;
+
+        if (newNode.data < subtree.data){
+            if (subtree.left == null){
+                subtree.left = newNode;
+            }
+            else{
+                subtree.left = insertAVl(newNode, subtree.left);
+                if ((getFe(subtree.left) - getFe(subtree.right)) == 2){
+                    if (newNode.data < subtree.left.data){
+                        newDad = leftRotation(subtree);
+                    }
+                    else{
+                        newDad = leftDoubleRotation(subtree);
+                    }
+                }
+            }
+        }
+        else if(newNode.data > subtree.data){
+            if (subtree.right == null){
+                subtree.right = newNode;
+
+            }
+            else{
+                subtree.right = insertAVl(newNode, subtree.right);
+                if ((getFe(subtree.right) - getFe(subtree.left)) == 2){
+                    if (newNode.data > subtree.right.data){
+                        newDad = rightRotation(subtree);
+                    }
+                    else{
+                        newDad = rightDoubleRotation(subtree);
+                    }
+                }
+            }
+
+        }
+        else{
+            System.out.println("Duplicated");
+        }
+
+        if ((subtree.left == null) && (subtree.right != null)){
+            subtree.fe = subtree.right.fe +1;
+        }
+        else if ((subtree.right == null) && (subtree.left != null)){
+            subtree.fe = subtree.left.fe+1;
+        }
+        else {
+            subtree.fe = Math.max(getFe(subtree.left), getFe(subtree.right)) +1;
+        }
+        return newDad;
+    }`
+
 ### Splay Tree
+Un árbol Splay es un Árbol binario de búsqueda auto-balanceable, con la propiedad adicional de que a los elementos accedidos recientemente se accederá más rápidamente en accesos posteriores. Realiza operaciones básicas como pueden ser la inserción, la búsqueda y el borrado en un tiempo del orden de O(log n).
+El método que será mostrado a continuación es el encargado de la inserción de un nuevo nodo a árbol en cuestión:
+
+`public void insert(int data){
+
+        NodeSplay aux = root;
+        NodeSplay p = null;
+        while (aux != null){
+            p = aux;
+            if (data > p.data){
+                aux = aux.right;
+            }
+            else{
+                aux = aux.left;
+            }
+        }
+
+        aux = new NodeSplay();
+        aux.data = data;
+        aux.parent = p;
+
+        if (p == null){
+            root = aux;
+        }
+        else if (data > p.data){
+            p.right = aux;
+        }
+        else{
+            p.left = aux;
+
+        }
+        Splay(aux);
+        count ++;
+    }`
+
+
+
+
+
+
+
 
 
