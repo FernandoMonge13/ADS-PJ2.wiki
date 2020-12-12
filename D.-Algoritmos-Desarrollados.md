@@ -15,4 +15,33 @@ Para llegar a cabo la comunicación entre sockets de C# y Java se utilizó una c
     public boolean exit;
     public int winner; // quien gana`
 
-Una vez se crea una instancia de esta clase y se le asignan los elementos que se desean enviar, se transforma a un string en formato json mediante la biblioteca Jackson en Java y en C# se utiliza una biblioteca propia de Unity. Una vez se tiene la clase en un string con formato json, se convierte este string en un arreglo de bytes, el cual finalmente es enviado a través de los sockets. Al recibir este 
+Una vez se crea una instancia de esta clase y se le asignan los elementos que se desean enviar, se transforma a un string en formato json mediante la biblioteca Jackson en Java y en C# se utiliza una biblioteca propia de Unity. Una vez se tiene la clase en un string con formato json, se convierte este string en un arreglo de bytes, el cual finalmente es enviado a través de los sockets. Al recibir este mensaje con un arreglo de bytes, ya sea en C# o en Java se realiza el mismo proceso de transformar los mismo de nuevo a un String, que debido a su formato json se convierte en objeto gracias a la blibioteca respectiva de cada lenguaje. Al tener el mensaje recibido ya transformado en una instancia de Message, se extraen los datos recibidos mediante los atributos del objeto. A continuación se muestra el fragmento de código en Java donde se recibe y se envía un mensaje.
+Recepción del mensaje en Java:
+`public static boolean Init () throws IOException {
+
+        ServerSocket serverSocket = new ServerSocket(3925);
+        System.out.println("receiving");
+        Socket socket = serverSocket.accept();
+        System.out.println("received");
+        InputStream inputStream = socket.getInputStream();
+        OutputStream outputStream = socket.getOutputStream();
+
+        // Receiving
+        byte[] lenBytes = new byte[4];
+        inputStream.read(lenBytes, 0, 4);
+        int len = (((lenBytes[3] & 0xff) << 24) | ((lenBytes[2] & 0xff) << 16) |
+                ((lenBytes[1] & 0xff) << 8) | (lenBytes[0] & 0xff));
+        byte[] receivedBytes = new byte[len];
+        inputStream.read(receivedBytes, 0, len);
+        String received_string = new String(receivedBytes, 0, len);
+        System.out.println("Server received: " + received_string);
+
+        // String received message to Object
+        Message message = Jason.stringToObject(received_string);
+        System.out.println("Tree: ");
+        System.out.println(message.getTree_print());
+
+        //Testing...
+        if (!message.checkeo) {
+            message.tree_print = Tracker.obtenerInstancia().addNode(message.player, message.new_node, message.id);
+            message.win = Tracker.obtenerInstancia().checkWin(message.player, message.id);`
