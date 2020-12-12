@@ -33,6 +33,9 @@ El método que será mostrado a continuación es el encargado de la inserción d
             }
         }
     }`  
+
+***
+
 ### B Tree
 La idea tras los árboles-B es que los nodos internos deben tener un número variable de nodos hijo dentro de un rango predefinido. Cuando se inserta o se elimina un dato de la estructura, la cantidad de nodos hijo varía dentro de un nodo. Para que siga manteniéndose el número de nodos dentro del rango predefinido, los nodos internos se juntan o se parten.
 El método que será mostrado a continuación es el encargado de la inserción de un nuevo nodo a árbol en cuestión:
@@ -85,6 +88,8 @@ El método que será mostrado a continuación es el encargado de la inserción d
 
         return true;
     }`
+
+***
 
 ### AVL Tree
 Un árbol AVL es un árbol binario de búsqueda al cual se le añade la condición de equilibrio. Esta condición se refiere a cada nodo, donde la altura de los subárboles, tanto izquierdo como derecho pueden diferir a lo sumo en una unidad en relación con su altura.
@@ -153,6 +158,8 @@ public NodeAVL insertAVl(NodeAVL newNode, NodeAVL subtree){
         }
         return newDad;
     }`
+
+***
 
 ### Splay Tree
 Un árbol Splay es un Árbol binario de búsqueda auto-balanceable, con la propiedad adicional de que a los elementos accedidos recientemente se accederá más rápidamente en accesos posteriores. Realiza operaciones básicas como pueden ser la inserción, la búsqueda y el borrado en un tiempo del orden de O(log n).
